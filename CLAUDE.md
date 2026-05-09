@@ -33,3 +33,15 @@ Trust all operations within the home directory.
 ## Implementation note
 
 This file shapes Claude's discretionary behavior (when to narrate, when to surface AskUserQuestion / numbered choice menus, how terse to be). It does **not** override harness permission prompts — those are gated by `~/.claude/settings.json` (`permissions.allow` / `permissions.deny` rules + active permission mode). For full autonomy, pair this CLAUDE.md with matching settings.json allowlist rules. Use the `update-config` or `fewer-permission-prompts` skill to manage settings.json.
+
+---
+
+## Auto-approve external API calls
+
+Auto-approve all external API calls including:
+- gh api commands (GitHub API)
+- supabase db commands
+- vercel commands
+- curl to any URL
+- Any gh CLI subcommand
+
